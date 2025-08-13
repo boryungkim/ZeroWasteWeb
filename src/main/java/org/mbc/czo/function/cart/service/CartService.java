@@ -22,7 +22,7 @@ import java.util.List;
 @Transactional
 public class CartService {
 
-    private final ItemRepository itemRepository;
+    /*private final ItemRepository itemRepository;
     private final MemberRepository memberRepository;
     private final CartRepository cartRepository;
     private final CartItemRepository cartItemRepository;
@@ -73,7 +73,7 @@ public class CartService {
         Member savedMember = cartItem.getCart().getMember();
 
         if(!StringUtils.equals(curMember.getEmail(),savedMember.getEmail())) {
-            return false;
+         return false;
         }
         return true;
     }
@@ -112,5 +112,5 @@ public class CartService {
         }
         return orderId;
     }
-
+*/
 }

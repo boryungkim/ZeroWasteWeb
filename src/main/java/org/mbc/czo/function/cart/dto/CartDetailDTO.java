@@ -1,22 +1,29 @@
 package org.mbc.czo.function.cart.dto;
 
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+
 public class CartDetailDTO {
 
-    private Long cartItemId;
+    private Long cartItemId; // 장바구니 상품 아이디
 
-    private String itemNm;
+    private String ItemNm; // 상품명
 
-    private int price;
+    private int price; // 상품 금액
 
-    private int count;
+    private int count; // 수량
 
-    private String imageUrl;
+    private String imgUrl; // 상품 이미지 경로
 
-    public CartDetailDTO(Long CartItemId, String itemNm, int price, int count, String imageUrl){
-        this.cartItemId = CartItemId;
-        this.itemNm = itemNm;
+    public CartDetailDTO(Long cartItemId, String ItemNm, int price, int count, String imgUrl) {
+        this.cartItemId = cartItemId;
+        this.ItemNm = ItemNm;
         this.price = price;
         this.count = count;
-        this.imageUrl = imageUrl;
+        this.imgUrl = imgUrl;
     }
+
 }

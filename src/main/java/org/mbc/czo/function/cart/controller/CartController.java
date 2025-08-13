@@ -1,4 +1,5 @@
 package org.mbc.czo.function.cart.controller;
+/*
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -93,10 +94,11 @@ public class CartController {
         for (CartOrderDTO cartOrder : cartOrderDTOList) {
             if(!cartService.validateCartItem(cartOrder.getCartItemId(), principal.getName())){
                 return new ResponseEntity<String>("주문 권한이 없습니다.", HttpStatus.FORBIDDEN);
-            }
+                }
         }
         Long orderId = cartService.orderCartItem(cartOrderDTOList, principal.getName());
         return new ResponseEntity<Long>(orderId, HttpStatus.OK);
     }
 
 }
+*/

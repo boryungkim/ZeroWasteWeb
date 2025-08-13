@@ -1,11 +1,10 @@
 package org.mbc.czo.function.cart.domain;
+/*
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-
-import java.lang.reflect.Member;
 
 @Entity
 @Table(name = "cart")
@@ -13,14 +12,14 @@ import java.lang.reflect.Member;
 @Setter
 @ToString
 
-public class Cart {
+public class Cart extends BaseEntity {
 
     @Id
     @Column(name = "cart_id")
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne
     @JoinColumn(name="member_id")
     private Member member;
 
@@ -31,3 +30,4 @@ public class Cart {
     }
 
 }
+*/
