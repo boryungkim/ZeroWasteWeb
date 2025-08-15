@@ -8,6 +8,11 @@ import org.junit.jupiter.api.Test;
 import org.mbc.czo.function.cart.domain.Order;
 import org.mbc.czo.function.cart.domain.OrderItem;
 import org.mbc.czo.function.cart.repository.OrderRepository;
+
+import org.mbc.czo.function.member.repository.MemberJpaRepository;
+import org.mbc.czo.function.product.constant.ItemSellStatus;
+import org.mbc.czo.function.product.domain.Item;
+import org.mbc.czo.function.product.repository.ItemRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestPropertySource;
@@ -17,13 +22,15 @@ import java.lang.reflect.Member;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 @SpringBootTest
 @TestPropertySource(locations="classpath:application-test.properties")
 @Transactional
 
 class OrderTest {
 
-   /* @Autowired
+    @Autowired
     OrderRepository orderRepository;
 
     @Autowired
@@ -32,15 +39,15 @@ class OrderTest {
     @PersistenceContext
     EntityManager em;
 
-    public Item create Item() {
+    public Item createItem() {
         Item item = new Item();
         item.setItemNm("테스트 상품");
-        item.sePrice(10000);
+        item.setPrice(10000);
         item.setItemDetail("상세설명");
         item.setItemSellStatus(ItemSellStatus.SELL);
         item.setStockNumber(100);
         item.setRegTime(LocalDateTime.now());
-        item.setUpadateTime(LocalDateTime.now());
+        item.setUpdateTime(LocalDateTime.now());
         return item;
     }
 
@@ -53,7 +60,7 @@ class OrderTest {
 
         for(int i=0;i<3;i++) {
             Item item = this.createItem();
-            ItemRepository.save(item);
+            itemRepository.save(item);
             OrderItem orderItem = new OrderItem();
             orderItem.setItem(item);
             orderItem.setCount(10);
@@ -71,7 +78,7 @@ class OrderTest {
     }
 
     @Autowired
-    MemberRepository memberRepository;
+    MemberJpaRepository memberJpaRepository;
 
     public Order createOrder() {
 
@@ -79,7 +86,7 @@ class OrderTest {
 
         for(int i=0;i<3;i++) {
             Item item = this.createItem();
-            ItemRepository.save(item);
+            itemRepository.save(item);
             OrderItem orderItem = new OrderItem();
             orderItem.setItem(item);
             orderItem.setCount(10);
@@ -90,7 +97,7 @@ class OrderTest {
         }
 
         Member member = new Member();
-        memberRepository.save(member);
+        memberJpaRepository.save(member);
 
         order.setMember(member);
         orderRepository.save(order);
@@ -124,6 +131,5 @@ class OrderTest {
         orderItem.getOrder().getOrderDate();
         System.out.println("============================");
     }
-*/
-}
 
+}

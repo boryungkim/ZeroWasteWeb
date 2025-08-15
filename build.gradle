@@ -31,7 +31,14 @@ repositories {
 
 dependencies {
     /*============================================================*/
-    implementation "org.springframework.boot:spring-boot-starter-validation"
+
+/* 스프링 시큐리티 */
+
+    // 스프링 시큐리티 추가 : 로그인 처리용 p678 https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-security
+    implementation("org.springframework.boot:spring-boot-starter-security:3.4.7")
+
+    // 스프링 시큐리티6+타입리프 https://mvnrepository.com/artifact/org.thymeleaf.extras/thymeleaf-extras-springsecurity6
+    implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6:3.1.1.RELEASE'
 
 /* Spring MVC */
     implementation 'org.springframework.boot:spring-boot-starter-web'
@@ -59,6 +66,9 @@ dependencies {
 /* DTO <-> Entity */
 // https://mvnrepository.com/artifact/org.modelmapper/modelmapper
     implementation 'org.modelmapper:modelmapper:3.1.0'
+
+    /* validation */
+    implementation group: 'org.springframework.boot', name: 'spring-boot-starter-validation', version: '3.2.4'
 
 // query dsl
     implementation "com.querydsl:querydsl-jpa:${queryDslVersion}:jakarta"
