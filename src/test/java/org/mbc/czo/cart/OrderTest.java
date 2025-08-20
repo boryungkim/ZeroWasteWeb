@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.mbc.czo.function.cart.domain.Order;
 import org.mbc.czo.function.cart.domain.OrderItem;
 import org.mbc.czo.function.cart.repository.OrderRepository;
-
+import org.mbc.czo.function.member.domain.Member;
 import org.mbc.czo.function.member.repository.MemberJpaRepository;
 import org.mbc.czo.function.product.constant.ItemSellStatus;
 import org.mbc.czo.function.product.domain.Item;
@@ -18,118 +18,72 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.lang.reflect.Member;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest
-@TestPropertySource(locations="classpath:application-test.properties")
 @Transactional
-
+@TestPropertySource(locations="classpath:application-test.properties")
 class OrderTest {
 
     @Autowired
-    OrderRepository orderRepository;
+    private OrderRepository orderRepository;
 
     @Autowired
-    ItemRepository itemRepository;
+    private ItemRepository itemRepository;
+
+    @Autowired
+    private MemberJpaRepository memberJpaRepository;
 
     @PersistenceContext
-    EntityManager em;
+    private EntityManager em;
 
     public Item createItem() {
         Item item = new Item();
         item.setItemNm("테스트 상품");
         item.setPrice(10000);
-        item.setItemDetail("상세설명");
+        item.setItemDetail("테스트 상품 상세 설명");
         item.setItemSellStatus(ItemSellStatus.SELL);
         item.setStockNumber(100);
-        item.setRegTime(LocalDateTime.now());
-        item.setUpdateTime(LocalDateTime.now());
-        return item;
+        return itemRepository.save(item);
+    }
+
+    public Member createMember() {
+        Member member = new Member();
+        member.setMid("testId");
+        member.setMname("테스트회원");
+        member.setMphoneNumber("01012345678");
+        member.setMemail("test@test.com");
+        member.setMpassword("1234");
+        member.setMaddress("서울시 강남구");
+        return memberJpaRepository.save(member);
     }
 
     @Test
-    @DisplayName("영속성 전이 테스트")
+    @DisplayName("주문 저장 테스트")
+    public void saveOrder() {
+        Item item = createItem();
+        Member member = createMember();
 
-    public void cascadeTest() {
+        // 주문 상품 리스트 생성
+        List<OrderItem> orderItemList = new ArrayList<>();
+        OrderItem orderItem = OrderItem.createOrderItem(item, 10);
+        orderItemList.add(orderItem);
 
-        Order order = new Order();
+        // 주문 생성
+        Order order = Order.createOrder(member, orderItemList);
+        orderRepository.save(order);
 
-        for(int i=0;i<3;i++) {
-            Item item = this.createItem();
-            itemRepository.save(item);
-            OrderItem orderItem = new OrderItem();
-            orderItem.setItem(item);
-            orderItem.setCount(10);
-            orderItem.setOrderPrice(1000);
-            orderItem.setOrder(order);
-            order.getOrderItems().add(orderItem);
-        }
-
-        orderRepository.saveAndFlush(order);
+        em.flush();
         em.clear();
 
         Order savedOrder = orderRepository.findById(order.getId())
                 .orElseThrow(EntityNotFoundException::new);
-        assertEquals(3, savedOrder.getOrderItems().size());
+
+        assertEquals(1, savedOrder.getOrderItems().size());
+        assertEquals(item.getPrice() * 10, savedOrder.getTotalPrice());
     }
-
-    @Autowired
-    MemberJpaRepository memberJpaRepository;
-
-    public Order createOrder() {
-
-        Order order = new Order();
-
-        for(int i=0;i<3;i++) {
-            Item item = this.createItem();
-            itemRepository.save(item);
-            OrderItem orderItem = new OrderItem();
-            orderItem.setItem(item);
-            orderItem.setCount(10);
-            orderItem.setOrderPrice(1000);
-            orderItem.setOrder(order);
-            order.getOrderItems().add(orderItem);
-
-        }
-
-        Member member = new Member();
-        memberJpaRepository.save(member);
-
-        order.setMember(member);
-        orderRepository.save(order);
-        return order;
-    }
-
-    @Test
-    @DisplayName("고아객체 제거 테스트")
-
-    public void orphanRemovalTest() {
-        Order order = this.createOrder();
-        order.getOrderItems().remove(0);
-        em.flush();
-    }
-
-    @Autowired
-    OrderRepository orderItemRepository;
-
-    @Test
-    @DisplayName("지연 로딩 테스트")
-    public void lazyLoadingTest() {
-        Order order = this.createOrder();
-        Long orderItemId = order.getOrderItems().get(0).getId();
-        em.flush();
-        em.clear();
-
-        OrderItem orderItem = orderItemRepository.findById(orderItemId)
-                .orElseThrow(EntityNotFoundException::new);
-        System.out.println("Order class : " + orderItem.getOrder().getClass());
-        System.out.println("============================");
-        orderItem.getOrder().getOrderDate();
-        System.out.println("============================");
-    }
-
 }

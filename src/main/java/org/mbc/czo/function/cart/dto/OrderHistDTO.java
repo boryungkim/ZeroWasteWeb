@@ -1,32 +1,22 @@
 package org.mbc.czo.function.cart.dto;
-/*
 
 import lombok.Getter;
 import lombok.Setter;
-import org.mbc.czo.function.cart.constant.OrderStatus;
-import org.mbc.czo.function.cart.domain.Order;
 
-import java.util.ArrayList;
+import java.time.LocalDateTime;
 import java.util.List;
 
-@Getter
-@Setter
-
+@Getter @Setter
 public class OrderHistDTO {
-
-    //    public OrderHistDTO(Order order){
-//        this.orderId = order.getId();
-//        this.orderDate =
-//                order.getOrderDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
-//        this.orderStatus = order.getOrderStatus();
-//    }
     private Long orderId;
-    private String orderDate;
-    private OrderStatus orderStatus;
+    private LocalDateTime orderDate;
+    private String status; // 주문 상태 (예: ORDER, CANCEL)
+    private List<OrderItemDTO> orderItems;
 
-    private List<OrderItemDTO> orderItemDtoList = new ArrayList<>();
-
-    public void addOrderItemDTO(OrderItemDTO orderItemDTO){
-        orderItemDtoList.add(orderItemDTO);
+    @Getter @Setter
+    public static class OrderItemDTO {
+        private String itemNm;
+        private int count;
+        private int orderPrice;
     }
-}*/
+}

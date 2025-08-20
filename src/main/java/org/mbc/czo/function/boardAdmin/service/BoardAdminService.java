@@ -6,6 +6,7 @@ import org.mbc.czo.function.boardAdmin.dto.PageAdminResponseDTO;
 
 public interface BoardAdminService {
 
+
     Long register(BoardAdminDTO boardAdminDTO);  // 글 작성
 
     BoardAdminDTO readOne(Long bano);  // 상세 보기

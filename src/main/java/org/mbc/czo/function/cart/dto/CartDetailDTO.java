@@ -5,18 +5,17 @@ import lombok.Setter;
 
 @Getter
 @Setter
-
 public class CartDetailDTO {
 
-    private Long cartItemId; // 장바구니 상품 아이디
+    private Long cartItemId;
 
-    private String ItemNm; // 상품명
+    private String ItemNm;
 
-    private int price; // 상품 금액
+    private int price;
 
-    private int count; // 수량
+    private int count;
 
-    private String imgUrl; // 상품 이미지 경로
+    private String imgUrl;
 
     public CartDetailDTO(Long cartItemId, String ItemNm, int price, int count, String imgUrl) {
         this.cartItemId = cartItemId;
@@ -25,5 +24,4 @@ public class CartDetailDTO {
         this.count = count;
         this.imgUrl = imgUrl;
     }
-
 }

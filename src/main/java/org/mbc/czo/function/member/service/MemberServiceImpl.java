@@ -7,15 +7,11 @@ import org.mbc.czo.function.member.domain.Member;
 import org.mbc.czo.function.member.dto.MemberFindIDDTO;
 import org.mbc.czo.function.member.dto.MemberJoinDTO;
 import org.mbc.czo.function.member.repository.MemberJpaRepository;
-import org.mbc.czo.function.member.security.dto.MemberSecurityDTO;
 import org.modelmapper.ModelMapper;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Log4j2
 @Service
@@ -29,7 +25,7 @@ public class MemberServiceImpl implements MemberService {
     @Override
     public void join(MemberJoinDTO memberJoinDTO) throws M_idExistException {
 
-        String m_id = memberJoinDTO.getM_id();
+        String m_id = memberJoinDTO.getMid();
         boolean exist = memberJpaRepository.existsById(m_id); // 기존에 id 있는지 boolean return
 
         if(exist) {
@@ -41,7 +37,7 @@ public class MemberServiceImpl implements MemberService {
         // 엔티티                              dto
 
        // member.setM_password(memberJoinDTO.getM_password());
-        member.setM_password(passwordEncoder.encode(memberJoinDTO.getM_password()));
+        member.setMpassword(passwordEncoder.encode(memberJoinDTO.getMpassword()));
         member.addRole(Role.USER);
 
         log.info("=============================");
@@ -52,35 +48,22 @@ public class MemberServiceImpl implements MemberService {
     }
 
     @Override
-    public void findID(MemberFindIDDTO memberFindIDDTO) throws M_idExistException {
+    public String findID(MemberFindIDDTO memberFindIDDTO) throws M_idExistException {
 
-        String m_name = memberFindIDDTO.getM_name();
-        String m_phoneNumber = memberFindIDDTO.getM_phoneNumber();
-        Optional<Member> result = memberJpaRepository.checkExistIDFromNameAndPhoneNumber(m_name,m_phoneNumber);
+        log.info("=============================");
+        log.info("MemberServiceImpl.findID");
 
-        if(result.isEmpty()){
+        String m_name = memberFindIDDTO.getMname();
+        String m_phoneNumber = memberFindIDDTO.getMphoneNumber();
+        String resultID = memberJpaRepository.checkExistIDFromNameAndPhoneNumber(m_name,m_phoneNumber);
+
+        if(resultID == null || resultID.isEmpty()){
             // 해당하는 정보가 db에 없으면
             throw new M_idExistException();
         }
+        log.info(resultID);
 
-        Member member = result.get(); // 해당하는 member가 있으면 넣음
-
-        MemberSecurityDTO memberSecurityDTO = new MemberSecurityDTO(
-                member.getM_id(),
-                member.getM_password(),
-                member.getM_email(),
-                member.isM_isActivate(),
-                false,  //boolean social
-                member.getM_roleSet().stream().map(memberRole ->
-                                new SimpleGrantedAuthority("ROLE_"+memberRole.name()))
-                        // ROLE_USER, ROLE_ADMIN
-                        .collect(Collectors.toList() // ROLE_USER, ROLE_ADMIN
-                        )
-        );
-        log.info("CustomUserDetailsService.loadUserByUsername 메서드 실행.....");
-        log.info("memberSecurityDTO :" + memberSecurityDTO);
-
-        //return memberSecurityDTO;
+        return  resultID;
     }
 
 

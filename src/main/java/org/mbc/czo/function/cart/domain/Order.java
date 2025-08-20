@@ -1,10 +1,11 @@
 package org.mbc.czo.function.cart.domain;
-/*
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.mbc.czo.function.cart.constant.OrderStatus;
+import org.mbc.czo.function.common.entity.BaseEntity;
+import org.mbc.czo.function.member.domain.Member;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -14,12 +15,11 @@ import java.util.List;
 @Table(name = "orders")
 @Getter
 @Setter
-
 public class Order extends BaseEntity {
 
     @Id
     @GeneratedValue
-    @Column(name = "member_id")
+    @Column(name = "order_id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -38,10 +38,11 @@ public class Order extends BaseEntity {
 
     private LocalDateTime updateTime;
 
-    public void addOrderItem(OrderItem orderItem){
+    public void addOrderItem(OrderItem orderItem) {
         orderItems.add(orderItem);
         orderItem.setOrder(this);
     }
+
     public static Order createOrder(Member member, List<OrderItem> orderItemList){
         Order order = new Order();
         order.setMember(member);
@@ -60,5 +61,5 @@ public class Order extends BaseEntity {
         }
         return totalPrice;
     }
+
 }
-*/

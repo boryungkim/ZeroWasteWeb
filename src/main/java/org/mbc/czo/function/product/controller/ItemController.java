@@ -21,6 +21,8 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 import java.util.Optional;
 
+//이준영 작업
+//권정인 작업
 @Controller
 @RequiredArgsConstructor
 public class ItemController {

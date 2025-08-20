@@ -1,80 +1,78 @@
 package org.mbc.czo.cart;
 
 import jakarta.persistence.EntityNotFoundException;
-import org.hibernate.cache.spi.support.AbstractReadWriteAccess;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mbc.czo.function.cart.domain.Order;
-import org.mbc.czo.function.cart.domain.OrderItem;
 import org.mbc.czo.function.cart.dto.OrderDTO;
-import org.mbc.czo.function.cart.repository.CartItemRepository;
 import org.mbc.czo.function.cart.repository.OrderRepository;
 import org.mbc.czo.function.cart.service.OrderService;
+import org.mbc.czo.function.member.domain.Member;
+import org.mbc.czo.function.member.repository.MemberJpaRepository;
+import org.mbc.czo.function.product.constant.ItemSellStatus;
+import org.mbc.czo.function.product.domain.Item;
+import org.mbc.czo.function.product.repository.ItemRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.lang.reflect.Member;
-import java.util.List;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest
 @Transactional
 @TestPropertySource(locations="classpath:application-test.properties")
+class OrderServiceTest {
 
-public class OrderServiceTest {
-
-/*
     @Autowired
     private OrderService orderService;
 
     @Autowired
+    private ItemRepository itemRepository;
+
+    @Autowired
+    private MemberJpaRepository memberJpaRepository;
+
+    @Autowired
     private OrderRepository orderRepository;
 
-    @Autowired
-    ItemRepository itemRepository;
-
-    @Autowired
-    MemberRepository memberRepository;
-
-    public Item saveItem(){
+    public Item createItem() {
         Item item = new Item();
-        item.setItemNm("테스트상품");
-        item.setPrice(10000);
+        item.setItemNm("테스트 상품");
+        item.setPrice(20000);
         item.setItemDetail("테스트 상품 상세 설명");
         item.setItemSellStatus(ItemSellStatus.SELL);
-        item.setStockNumber(100);
+        item.setStockNumber(50);
         return itemRepository.save(item);
     }
 
-    public Member saveMember(){
+    public Member createMember() {
         Member member = new Member();
-        member.setEmail("test@test.com");
-        return memberRepostiory.save(member);
-
-        @Test
-                @DisplayName("주문테스트")
-        public void order(){
-            Item item = saveItem();
-            Member member = saveMember();
-
-            OrderDTO orderDTO = new OrderDTO();
-            orderDTO.setCount(10);
-            orderDTO.setItemId(item.getId());
-
-            Long orderId = orderService.order(orderDTO, member.getEmail());
-
-            Order order = orderRepository.findById(orderId).orElseThrow(EntityNotFoundException::new);
-
-            List<OrderItem> orderItems = order.getOrderItems();
-
-            int totalPrice = orderDTO.getCount()*item.getPrice();
-
-            assertEquals(totalPrice, order.getTotalPrice());
-
-        }
-
+        member.setMid("user01");
+        member.setMname("테스트회원");
+        member.setMphoneNumber("01099998888");
+        member.setMemail("user01@test.com");
+        member.setMpassword("1234");
+        member.setMaddress("서울시 강남구");
+        return memberJpaRepository.save(member);
     }
-    */
-}
 
+    @Test
+    @DisplayName("주문 서비스 테스트")
+    public void orderTest() {
+        Item item = createItem();
+        Member member = createMember();
+
+        OrderDTO orderDTO = new OrderDTO();
+        orderDTO.setItem_id(item.getId());
+        orderDTO.setCount(3);
+
+        Long orderId = orderService.order(orderDTO, member.getMemail());
+
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(EntityNotFoundException::new);
+
+        assertEquals(1, order.getOrderItems().size());
+        assertEquals(item.getPrice() * 3, order.getTotalPrice());
+    }
+}

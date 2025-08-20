@@ -16,7 +16,7 @@ public interface MemberService {
 
     void join(MemberJoinDTO memberJoinDTO) throws M_idExistException;
 
-    void findID(MemberFindIDDTO memberFindIDDTO) throws M_idExistException;
+    String findID(MemberFindIDDTO memberFindIDDTO) throws M_idExistException;
 
    // void modifyPw(MemberSecurityDTO memberSecurityDTO);
 }

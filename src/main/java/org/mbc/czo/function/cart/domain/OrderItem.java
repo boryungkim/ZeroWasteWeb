@@ -1,16 +1,16 @@
 package org.mbc.czo.function.cart.domain;
-/*
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.mbc.czo.function.common.entity.BaseEntity;
+import org.mbc.czo.function.product.domain.Item;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Getter
 @Setter
-
 public class OrderItem extends BaseEntity {
 
     @Id
@@ -47,5 +47,5 @@ public class OrderItem extends BaseEntity {
     public int getTotalPrice() {
         return orderPrice*count;
     }
+
 }
-*/

@@ -17,6 +17,7 @@ public class BoardAdminController {
 
     private final BoardAdminService boardAdminService;
 
+    //테스트
     @GetMapping("list")
     public void list(PageAdminRequestDTO pageAdminRequestDTO, Model model){
 

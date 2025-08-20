@@ -6,6 +6,7 @@ import org.mbc.czo.function.member.security.CustomUserDetailsService;
 import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -19,6 +20,7 @@ import javax.sql.DataSource;
 
 @Log4j2 // 로그 출력용
 @Configuration  // 환경설정임을 명시
+@EnableMethodSecurity(prePostEnabled = true)
 @RequiredArgsConstructor // final 필드에 대한 생성자
 
 public class  CustomSecurityConfig {
@@ -61,6 +63,12 @@ public class  CustomSecurityConfig {
             log.info("======= 자동 로그인기법 rememberMe 호출=======");
             //                            초 분 시 일 쿠기의 maxAge()
         });
+
+        // 장바구니 페이지 인증 필요하도록 추가
+        http.authorizeHttpRequests(auth ->
+                auth.requestMatchers("/cart/**").authenticated()  // /cart/* 은 로그인 필요
+                        .anyRequest().permitAll()                    // 그 외는 모두 허용
+        );
 
 
         return http.build();

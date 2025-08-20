@@ -6,6 +6,7 @@ import org.mbc.czo.function.member.dto.MemberFindIDDTO;
 import org.mbc.czo.function.member.dto.MemberJoinDTO;
 import org.mbc.czo.function.member.service.MemberService;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -46,19 +47,26 @@ public class MemberController {
         log.info("MemberController.post_MemberfindID..... ");
         log.info(memberFindIDDTO);
 
+
         try{
-            memberService.findID(memberFindIDDTO); // 회원가입 처리됨!!
+            String m_id = memberService.findID(memberFindIDDTO); // 아이디 찾기
+            log.info("찾은 아이디: {}", m_id);
+            // 성공 메시지와 아이디 전달
+            redirectAttributes.addFlashAttribute("findID", m_id);
+            redirectAttributes.addFlashAttribute("message", "회원님의 아이디를 찾았습니다.");
+            redirectAttributes.addFlashAttribute("status", "success");
 
-            //id를 못찾으면 MidExistException예외처리 발생
-        }catch(MemberService.M_idExistException e){
 
-            redirectAttributes.addFlashAttribute("error","mid");
-            // 회원가입시 id 중복되는 예외처리
+
+        } catch (MemberService.M_idExistException e) {
+            log.warn("아이디를 찾지 못했습니다.");
+
+            // 실패 메시지 전달
+            redirectAttributes.addFlashAttribute("message", "입력하신 정보로 가입된 아이디가 없습니다.");
+            redirectAttributes.addFlashAttribute("status", "error");
             return "redirect:/member/findID";
-
         }
-        redirectAttributes.addFlashAttribute("result","success");
-        return "redirect:/member/login";
+        return "redirect:/member/findID";
     }
 
     @GetMapping("/join")

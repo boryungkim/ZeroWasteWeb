@@ -19,6 +19,7 @@ java {
     }
 }
 
+
 configurations {
     compileOnly {
         extendsFrom annotationProcessor
@@ -99,5 +100,6 @@ sourceSets {
 ******** 주의사항 : 엔티티나 dto를 건딜면 Q도메인을 다시 생성해야 한다.***********
 삭제 방법 -> 오른쪽 Gradle 메뉴 -> Tasks->build->clean 후 재생성
 */
+/*
 
-compileJava.dependsOn('clean')
+compileJava.dependsOn('clean')*/
